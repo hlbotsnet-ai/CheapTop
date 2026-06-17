@@ -1,0 +1,17 @@
+# Lệnh khởi động Web (Next.js)
+
+## Cài dependencies (lần đầu hoặc sau khi thêm package)
+cd D:\CheapTop\apps\web
+npm install
+
+## Chạy development server
+cd D:\CheapTop\apps\web
+npm run dev
+
+## Chạy production build
+cd D:\CheapTop\apps\web
+npm run build
+npm run start
+
+## URL truy cập
+http://localhost:3000

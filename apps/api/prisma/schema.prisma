@@ -1,0 +1,667 @@
+// CheapTop — Game Top-Up Platform
+// Tham chiếu: docs/DATABASE_SCHEMA.md
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================================
+// CORE — Users, Roles, Permissions
+// ============================================================
+
+model User {
+  id                String    @id @default(uuid())
+  email             String    @unique
+  password_hash     String
+  full_name         String?
+  avatar_url        String?
+  is_active         Boolean   @default(true)
+  is_email_verified Boolean   @default(false)
+  totp_secret       String?
+  totp_enabled      Boolean   @default(false)
+  created_at        DateTime  @default(now())
+  updated_at        DateTime  @updatedAt
+  deleted_at        DateTime?
+
+  roles          UserRole[]
+  refresh_tokens RefreshToken[]
+  orders         Order[]
+  audit_logs     AuditLog[]
+  point_transactions PointTransaction[]
+  support_conversations SupportConversation[]
+  password_reset_tokens    PasswordResetToken[]
+  email_verification_tokens EmailVerificationToken[]
+
+  @@index([email])
+  @@index([is_active])
+  @@map("users")
+}
+
+model Role {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  created_at  DateTime @default(now())
+
+  user_roles       UserRole[]
+  role_permissions RolePermission[]
+
+  @@map("roles")
+}
+
+model Permission {
+  id          String   @id @default(uuid())
+  resource    String
+  action      String
+  description String?
+
+  role_permissions RolePermission[]
+
+  @@unique([resource, action])
+  @@map("permissions")
+}
+
+model RolePermission {
+  role_id       String
+  permission_id String
+
+  role       Role       @relation(fields: [role_id], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permission_id], references: [id], onDelete: Cascade)
+
+  @@id([role_id, permission_id])
+  @@map("role_permissions")
+}
+
+model UserRole {
+  user_id String
+  role_id String
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [role_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, role_id])
+  @@map("user_roles")
+}
+
+model RefreshToken {
+  id         String   @id @default(uuid())
+  user_id    String
+  token_hash String   @unique
+  expires_at DateTime
+  revoked    Boolean  @default(false)
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([token_hash])
+  @@index([user_id])
+  @@map("refresh_tokens")
+}
+
+model PasswordResetToken {
+  id         String   @id @default(uuid())
+  user_id    String
+  token_hash String   @unique
+  expires_at DateTime
+  used       Boolean  @default(false)
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([token_hash])
+  @@index([user_id])
+  @@map("password_reset_tokens")
+}
+
+model EmailVerificationToken {
+  id         String   @id @default(uuid())
+  user_id    String
+  token_hash String   @unique
+  expires_at DateTime
+  used       Boolean  @default(false)
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([token_hash])
+  @@index([user_id])
+  @@map("email_verification_tokens")
+}
+
+// ============================================================
+// CMS — Pages, Menus, Posts, Banners
+// ============================================================
+
+model Page {
+  id          String    @id @default(uuid())
+  title       String
+  slug        String    @unique
+  status      String    @default("draft") // draft | published | archived
+  meta_title  String?
+  meta_desc   String?
+  created_by  String?
+  published_at DateTime?
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+  deleted_at  DateTime?
+
+  versions PageVersion[]
+  blocks   PageBlock[]
+
+  @@index([slug])
+  @@index([status])
+  @@map("pages")
+}
+
+model PageVersion {
+  id         String   @id @default(uuid())
+  page_id    String
+  version    Int
+  content    Json
+  created_by String?
+  created_at DateTime @default(now())
+
+  page Page @relation(fields: [page_id], references: [id], onDelete: Cascade)
+
+  @@index([page_id])
+  @@map("page_versions")
+}
+
+model PageBlock {
+  id         String   @id @default(uuid())
+  page_id    String
+  type       String
+  content    Json
+  position   Int
+  created_at DateTime @default(now())
+
+  page Page @relation(fields: [page_id], references: [id], onDelete: Cascade)
+
+  @@index([page_id])
+  @@map("page_blocks")
+}
+
+model Menu {
+  id         String   @id @default(uuid())
+  name       String   @unique
+  location   String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  items MenuItem[]
+
+  @@map("menus")
+}
+
+model MenuItem {
+  id        String  @id @default(uuid())
+  menu_id   String
+  parent_id String?
+  label     String
+  url       String?
+  target    String  @default("_self")
+  position  Int     @default(0)
+
+  menu     Menu       @relation(fields: [menu_id], references: [id], onDelete: Cascade)
+  parent   MenuItem?  @relation("MenuItemChildren", fields: [parent_id], references: [id])
+  children MenuItem[] @relation("MenuItemChildren")
+
+  @@index([menu_id])
+  @@map("menu_items")
+}
+
+model Tag {
+  id   String @id @default(uuid())
+  name String @unique
+  slug String @unique
+
+  @@map("tags")
+}
+
+model Banner {
+  id          String    @id @default(uuid())
+  title       String
+  image_url   String
+  link_url    String?
+  position    Int       @default(0)
+  is_active   Boolean   @default(true)
+  starts_at   DateTime?
+  ends_at     DateTime?
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+
+  @@index([is_active])
+  @@map("banners")
+}
+
+// ============================================================
+// MEDIA
+// ============================================================
+
+model Media {
+  id          String   @id @default(uuid())
+  filename    String
+  original_name String
+  mime_type   String
+  size        Int
+  url         String
+  folder_id   String?
+  uploaded_by String?
+  created_at  DateTime @default(now())
+
+  folder Folder? @relation(fields: [folder_id], references: [id])
+
+  @@index([folder_id])
+  @@map("media")
+}
+
+model Folder {
+  id         String   @id @default(uuid())
+  name       String
+  parent_id  String?
+  created_at DateTime @default(now())
+
+  parent   Folder?  @relation("FolderChildren", fields: [parent_id], references: [id])
+  children Folder[] @relation("FolderChildren")
+  media    Media[]
+
+  @@map("folders")
+}
+
+// ============================================================
+// GAMES
+// ============================================================
+
+model GameCategory {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  icon_url    String?
+  is_active   Boolean  @default(true)
+  created_at  DateTime @default(now())
+
+  games Game[]
+
+  @@map("game_categories")
+}
+
+model Game {
+  id           String    @id @default(uuid())
+  name         String
+  slug         String    @unique
+  description  String?
+  thumbnail_url String?
+  category_id  String?
+  platform     String    @default("all") // mobile | pc | console | all
+  publisher    String?
+  genre        String?
+  is_featured  Boolean   @default(false)
+  is_active    Boolean   @default(true)
+  created_at   DateTime  @default(now())
+  updated_at   DateTime  @updatedAt
+  deleted_at   DateTime?
+
+  category GameCategory? @relation(fields: [category_id], references: [id])
+
+  @@index([slug])
+  @@index([is_active])
+  @@index([is_featured])
+  @@map("games")
+}
+
+// ============================================================
+// COMMERCE — Cart, Orders, Payments
+// ============================================================
+
+model Cart {
+  id         String     @id @default(uuid())
+  user_id    String?
+  session_id String?
+  created_at DateTime   @default(now())
+  updated_at DateTime   @updatedAt
+
+  items CartItem[]
+
+  @@map("carts")
+}
+
+model CartItem {
+  id         String   @id @default(uuid())
+  cart_id    String
+  name       String   @default("")
+  quantity   Int      @default(1)
+
+  cart Cart @relation(fields: [cart_id], references: [id], onDelete: Cascade)
+
+  @@map("cart_items")
+}
+
+model Order {
+  id              String    @id @default(uuid())
+  user_id         String?
+  conversation_id String?
+  status          String    @default("pending") // pending | paid | processing | completed | cancelled | refunded
+  subtotal        Decimal   @db.Decimal(12, 2)
+  discount_amount Decimal   @default(0) @db.Decimal(12, 2)
+  total           Decimal   @db.Decimal(12, 2)
+  coupon_code     String?
+  notes           String?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+
+  user         User?               @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  conversation SupportConversation? @relation(fields: [conversation_id], references: [id], onDelete: SetNull)
+  items        OrderItem[]
+  payment      Payment?
+
+  @@index([user_id])
+  @@index([conversation_id])
+  @@index([status])
+  @@map("orders")
+}
+
+model OrderItem {
+  id         String  @id @default(uuid())
+  order_id   String
+  name       String
+  quantity   Int     @default(1)
+  unit_price Decimal @db.Decimal(12, 2)
+  total      Decimal @db.Decimal(12, 2)
+
+  order Order @relation(fields: [order_id], references: [id], onDelete: Cascade)
+
+  @@index([order_id])
+  @@map("order_items")
+}
+
+model Payment {
+  id                 String    @id @default(uuid())
+  order_id           String    @unique
+  provider           String    // momo | vnpay | stripe | manual_qr | manual_crypto
+  provider_order_id  String?
+  amount             Decimal   @db.Decimal(12, 2)
+  currency           String    @default("VND")
+  amount_usd         Decimal?  @db.Decimal(12, 2)
+  qr_image_url       String?
+  crypto_address     String?
+  payment_proof_url  String?
+  status             String    @default("pending") // pending | success | failed | refunded
+  raw_response       Json?
+  paid_at            DateTime?
+  created_at         DateTime  @default(now())
+  updated_at         DateTime  @updatedAt
+
+  order Order @relation(fields: [order_id], references: [id])
+
+  @@index([provider])
+  @@index([status])
+  @@map("payments")
+}
+
+// ============================================================
+// MARKETING — Coupons
+// ============================================================
+
+model Coupon {
+  id                String    @id @default(uuid())
+  code              String    @unique
+  type              String    // percent | fixed
+  value             Decimal   @db.Decimal(12, 2)
+  min_order_total   Decimal   @default(0) @db.Decimal(12, 2)
+  usage_limit       Int?
+  usage_count       Int       @default(0)
+  starts_at         DateTime?
+  expires_at        DateTime?
+  is_active         Boolean   @default(true)
+  created_at        DateTime  @default(now())
+
+  redemptions CouponRedemption[]
+
+  @@index([code])
+  @@map("coupons")
+}
+
+model CouponRedemption {
+  id         String   @id @default(uuid())
+  coupon_id  String
+  user_id    String
+  order_id   String
+  created_at DateTime @default(now())
+
+  coupon Coupon @relation(fields: [coupon_id], references: [id])
+
+  @@index([coupon_id])
+  @@map("coupon_redemptions")
+}
+
+// ============================================================
+// LOYALTY — Points
+// ============================================================
+
+model PointTransaction {
+  id          String   @id @default(uuid())
+  user_id     String
+  type        String   // earn | redeem | expire
+  amount      Int
+  description String?
+  reference   String?
+  created_at  DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+
+  @@index([user_id])
+  @@map("point_transactions")
+}
+
+// ============================================================
+// SYSTEM — Audit Logs, Settings, Notifications
+// ============================================================
+
+model AuditLog {
+  id          String   @id @default(uuid())
+  user_id     String?
+  user_email  String?
+  action      String
+  resource    String
+  resource_id String?
+  old_values  Json?
+  new_values  Json?
+  ip_address  String?
+  user_agent  String?
+  created_at  DateTime @default(now())
+
+  user User? @relation(fields: [user_id], references: [id], onDelete: SetNull)
+
+  @@index([user_id])
+  @@index([resource])
+  @@index([created_at])
+  @@map("audit_logs")
+}
+
+model Setting {
+  id         String   @id @default(uuid())
+  key        String   @unique
+  value      String?
+  type       String   @default("string") // string | number | boolean | json
+  group      String?
+  updated_at DateTime @updatedAt
+
+  @@index([group])
+  @@map("settings")
+}
+
+model SeoMeta {
+  id            String   @id @default(uuid())
+  resource      String   // page | post | game | etc.
+  resource_id   String
+  meta_title    String?
+  meta_desc     String?
+  og_title      String?
+  og_desc       String?
+  og_image      String?
+  canonical_url String?
+  robots        String?  @default("index,follow")
+  updated_at    DateTime @updatedAt
+
+  @@unique([resource, resource_id])
+  @@index([resource])
+  @@map("seo_meta")
+}
+
+model Notification {
+  id         String    @id @default(uuid())
+  user_id    String?
+  type       String
+  title      String
+  body       String?
+  data       Json?
+  is_read    Boolean   @default(false)
+  read_at    DateTime?
+  created_at DateTime  @default(now())
+
+  @@index([user_id])
+  @@index([is_read])
+  @@map("notifications")
+}
+
+// ============================================================
+// BUILDER — Page Templates
+// ============================================================
+
+model PageTemplate {
+  id           String   @id @default(uuid())
+  name         String
+  description  String?
+  thumbnail_url String?
+  blocks       Json     // array of block configs
+  created_by   String?
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  @@map("page_templates")
+}
+
+// ============================================================
+// ANALYTICS — Events
+// ============================================================
+
+model AnalyticsEvent {
+  id         String   @id @default(uuid())
+  type       String   // pageview | click | conversion | custom
+  page       String?
+  referrer   String?
+  user_agent String?
+  ip_address String?
+  session_id String?
+  user_id    String?
+  data       Json?
+  created_at DateTime @default(now())
+
+  @@index([type])
+  @@index([page])
+  @@index([created_at])
+  @@map("analytics_events")
+}
+
+// ============================================================
+// SUPPORT — Contact Forms & FAQ
+// ============================================================
+
+model ContactSubmission {
+  id         String   @id @default(uuid())
+  name       String
+  email      String
+  subject    String?
+  message    String
+  status     String   @default("new") // new | read | replied
+  ip_address String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@index([status])
+  @@map("contact_submissions")
+}
+
+model SupportConversation {
+  id              String    @id @default(uuid())
+  user_id         String?
+  guest_name      String?
+  guest_email     String?
+  subject         String?
+  game_slug       String?
+  game_name       String?
+  status          String    @default("open")    // open | pending | resolved | closed
+  priority        String    @default("normal")  // low | normal | high | urgent
+  assigned_to     String?
+  last_message_at DateTime?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+
+  user     User?            @relation(fields: [user_id], references: [id], onDelete: SetNull)
+  messages SupportMessage[]
+  orders   Order[]
+
+  @@index([user_id])
+  @@index([status])
+  @@index([assigned_to])
+  @@index([last_message_at])
+  @@map("support_conversations")
+}
+
+model SupportMessage {
+  id              String    @id @default(uuid())
+  conversation_id String
+  sender_id       String?
+  sender_role     String                        // user | agent | system | ai
+  content         String
+  attachments     Json?
+  is_read         Boolean   @default(false)
+  read_at         DateTime?
+  created_at      DateTime  @default(now())
+
+  conversation SupportConversation @relation(fields: [conversation_id], references: [id], onDelete: Cascade)
+
+  @@index([conversation_id])
+  @@index([sender_id])
+  @@index([is_read])
+  @@map("support_messages")
+}
+
+// ============================================================
+// AFFILIATE
+// ============================================================
+
+model Affiliate {
+  id              String       @id @default(uuid())
+  user_id         String       @unique
+  code            String       @unique
+  commission_rate Decimal      @default(0.05) @db.Decimal(5, 4) // e.g. 0.0500 = 5%
+  status          String       @default("active") // active | suspended | pending
+  created_at      DateTime     @default(now())
+  updated_at      DateTime     @updatedAt
+
+  commissions Commission[]
+
+  @@index([code])
+  @@map("affiliates")
+}
+
+model Commission {
+  id           String    @id @default(uuid())
+  affiliate_id String
+  order_id     String
+  amount       Decimal   @db.Decimal(12, 2)
+  status       String    @default("pending") // pending | approved | paid | rejected
+  paid_at      DateTime?
+  created_at   DateTime  @default(now())
+
+  affiliate Affiliate @relation(fields: [affiliate_id], references: [id])
+
+  @@index([affiliate_id])
+  @@index([status])
+  @@map("commissions")
+}
