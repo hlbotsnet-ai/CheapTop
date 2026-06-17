@@ -2,7 +2,7 @@
 set -e
 
 IMAGE_TAG=${1:-latest}
-APP_DIR=/opt/cheaptop
+APP_DIR=/opt/gametop
 
 echo "=== Deploying image tag: $IMAGE_TAG ==="
 cd $APP_DIR

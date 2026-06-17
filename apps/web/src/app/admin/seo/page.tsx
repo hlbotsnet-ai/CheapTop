@@ -40,7 +40,7 @@ function SeoForm({ item, onSuccess }: { item?: SeoItem | null; onSuccess: () => 
       </div>
       <Input label="Meta Title" placeholder="Tiêu đề SEO (≤60 ký tự)" {...register('meta_title')} />
       <Textarea label="Meta Description" placeholder="Mô tả SEO (≤160 ký tự)" rows={3} {...register('meta_desc')} />
-      <Input label="Canonical URL" placeholder="https://cheaptop.vn/page" {...register('canonical_url')} />
+      <Input label="Canonical URL" placeholder="https://gametop.vn/page" {...register('canonical_url')} />
       {save.error && <p className="text-sm text-red-600">{(save.error as Error).message}</p>}
       <div className="flex justify-end">
         <Button type="submit" loading={save.isPending}>Lưu SEO</Button>

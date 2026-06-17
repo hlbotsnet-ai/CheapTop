@@ -1,7 +1,7 @@
 import { Navbar } from '@/components/public/Navbar';
 import { Footer } from '@/components/public/Footer';
 
-export const metadata = { title: 'Refund Policy | CheapTop' };
+export const metadata = { title: 'Refund Policy | GameTop' };
 
 export default function RefundPage() {
   return (
@@ -16,7 +16,7 @@ export default function RefundPage() {
           <section>
             <h2 className="text-white font-bold text-base mb-3">1. Overview</h2>
             <p>
-              Due to the nature of digital goods — which are delivered instantly and consumed immediately — CheapTop applies a conditional refund policy. We evaluate each case individually and are committed to fair, transparent resolution. By completing a purchase on CheapTop, you acknowledge and accept this policy.
+              Due to the nature of digital goods — which are delivered instantly and consumed immediately — GameTop applies a conditional refund policy. We evaluate each case individually and are committed to fair, transparent resolution. By completing a purchase on GameTop, you acknowledge and accept this policy.
             </p>
           </section>
 
@@ -25,7 +25,7 @@ export default function RefundPage() {
             <p className="mb-3">We will issue a full refund in the following situations:</p>
             <ul className="list-disc list-inside space-y-2 text-slate-400 pl-2">
               <li>Payment was successfully charged but the in-game item or currency was not delivered within 24 hours.</li>
-              <li>The wrong game, item, or amount was delivered due to a CheapTop system error (not user error).</li>
+              <li>The wrong game, item, or amount was delivered due to a GameTop system error (not user error).</li>
               <li>A duplicate charge occurred due to a payment gateway malfunction.</li>
               <li>The ordered item is no longer available and cannot be fulfilled.</li>
             </ul>
@@ -48,7 +48,7 @@ export default function RefundPage() {
             <h2 className="text-white font-bold text-base mb-3">4. How to Request a Refund</h2>
             <ol className="list-decimal list-inside space-y-3 text-slate-400 pl-2">
               <li>
-                Email <span className="text-brand-400">support@cheaptop.vn</span> with the subject line:{' '}
+                Email <span className="text-brand-400">support@gametop.vn</span> with the subject line:{' '}
                 <span className="text-slate-300 font-medium">Refund Request — [Order ID]</span>.
               </li>
               <li>
@@ -76,7 +76,7 @@ export default function RefundPage() {
                 </thead>
                 <tbody className="divide-y divide-white/5">
                   <tr>
-                    <td className="px-4 py-3 text-slate-300">CheapTop Reward Points</td>
+                    <td className="px-4 py-3 text-slate-300">GameTop Reward Points</td>
                     <td className="px-4 py-3 text-green-400">Instant</td>
                   </tr>
                   <tr>
@@ -98,21 +98,21 @@ export default function RefundPage() {
           <section>
             <h2 className="text-white font-bold text-base mb-3">6. Chargebacks</h2>
             <p>
-              If you initiate a chargeback with your bank or card provider for a purchase where digital goods were successfully delivered, CheapTop reserves the right to suspend or permanently ban your account, dispute the chargeback with supporting evidence, and pursue recovery of the disputed amount through legal means. We encourage you to contact our support team first — most issues are resolved faster and more easily that way.
+              If you initiate a chargeback with your bank or card provider for a purchase where digital goods were successfully delivered, GameTop reserves the right to suspend or permanently ban your account, dispute the chargeback with supporting evidence, and pursue recovery of the disputed amount through legal means. We encourage you to contact our support team first — most issues are resolved faster and more easily that way.
             </p>
           </section>
 
           <section>
             <h2 className="text-white font-bold text-base mb-3">7. Abuse of Refund Policy</h2>
             <p>
-              CheapTop monitors refund patterns. Accounts that repeatedly request refunds, show signs of abuse, or attempt to defraud the platform may have their refund privileges revoked and accounts terminated without notice.
+              GameTop monitors refund patterns. Accounts that repeatedly request refunds, show signs of abuse, or attempt to defraud the platform may have their refund privileges revoked and accounts terminated without notice.
             </p>
           </section>
 
           <section>
             <h2 className="text-white font-bold text-base mb-3">8. Contact Support</h2>
             <p>
-              Email: <span className="text-brand-400">support@cheaptop.vn</span>
+              Email: <span className="text-brand-400">support@gametop.vn</span>
               <br />
               Hotline: <span className="text-brand-400">1900 1234</span> (daily, 8:00 AM – 10:00 PM)
               <br />

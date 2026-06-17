@@ -56,10 +56,10 @@ export function Sidebar() {
     };
     fetchUnread();
     const id = setInterval(fetchUnread, 30_000);
-    window.addEventListener('cheaptop:support-read', fetchUnread);
+    window.addEventListener('gametop:support-read', fetchUnread);
     return () => {
       clearInterval(id);
-      window.removeEventListener('cheaptop:support-read', fetchUnread);
+      window.removeEventListener('gametop:support-read', fetchUnread);
     };
   }, []);
 
@@ -77,7 +77,7 @@ export function Sidebar() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600">
               <Zap size={16} className="text-white" />
             </div>
-            <span className="font-bold text-white text-lg tracking-tight">CheapTop</span>
+            <span className="font-bold text-white text-lg tracking-tight">GameTop</span>
           </Link>
         )}
         {collapsed && (

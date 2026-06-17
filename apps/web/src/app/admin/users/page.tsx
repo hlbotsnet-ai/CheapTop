@@ -31,7 +31,7 @@ function UserForm({ item, onSuccess }: { item?: User | null; onSuccess: () => vo
   return (
     <form onSubmit={handleSubmit((d) => save.mutate(d))} className="space-y-4">
       <Input label="Họ tên" placeholder="Nguyễn Văn A" {...register('full_name')} />
-      <Input label="Email" type="email" placeholder="user@cheaptop.vn" {...register('email')} />
+      <Input label="Email" type="email" placeholder="user@gametop.vn" {...register('email')} />
       {!item && <Input label="Mật khẩu" type="password" placeholder="••••••••" {...register('password')} />}
       {save.error && <p className="text-sm text-red-600">{(save.error as Error).message}</p>}
       <div className="flex justify-end">

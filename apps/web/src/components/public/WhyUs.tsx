@@ -40,7 +40,7 @@ export function WhyUs() {
         <div className="text-center mb-14" data-reveal>
           <p className="text-brand-400 text-sm font-semibold uppercase tracking-widest mb-2">Benefits</p>
           <h2 className="text-3xl md:text-4xl font-extrabold text-white">
-            Why Choose <span className="text-gradient">CheapTop?</span>
+            Why Choose <span className="text-gradient">GameTop?</span>
           </h2>
         </div>
 

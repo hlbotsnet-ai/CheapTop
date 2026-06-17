@@ -57,7 +57,7 @@ export default function AdminLoginPage() {
             <Shield size={26} className="text-white" strokeWidth={2} />
           </div>
           <h1 className="text-2xl font-extrabold text-white">Admin Portal</h1>
-          <p className="mt-1 text-sm text-slate-400">CheapTop Management</p>
+          <p className="mt-1 text-sm text-slate-400">GameTop Management</p>
         </div>
 
         <div className="rounded-2xl border border-white/8 bg-white/4 backdrop-blur-xl p-8 space-y-5">
@@ -70,7 +70,7 @@ export default function AdminLoginPage() {
               <input
                 {...register('email')}
                 type="email"
-                placeholder="admin@cheaptop.vn"
+                placeholder="admin@gametop.vn"
                 autoComplete="username"
                 autoFocus
                 className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-600 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500/60 transition-all"
@@ -123,7 +123,7 @@ export default function AdminLoginPage() {
           </form>
 
           <p className="text-center text-xs text-slate-600 pt-1">
-            Chỉ dành cho quản trị viên CheapTop
+            Chỉ dành cho quản trị viên GameTop
           </p>
         </div>
       </div>

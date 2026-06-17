@@ -19,8 +19,8 @@ export class MailService {
   }
 
   private get from(): string {
-    const name    = process.env.MAIL_FROM_NAME  ?? 'CheapTop';
-    const address = process.env.MAIL_FROM_EMAIL ?? (process.env.SMTP_USER ?? 'no-reply@cheaptop.vn');
+    const name    = process.env.MAIL_FROM_NAME  ?? 'GameTop';
+    const address = process.env.MAIL_FROM_EMAIL ?? (process.env.SMTP_USER ?? 'no-reply@gametop.vn');
     return `"${name}" <${address}>`;
   }
 
@@ -56,7 +56,7 @@ export class MailService {
             </tr>
           </tfoot>
         </table>
-        <p>Cảm ơn bạn đã tin tưởng CheapTop!</p>
+        <p>Cảm ơn bạn đã tin tưởng GameTop!</p>
       </div>
     `;
 
@@ -66,7 +66,7 @@ export class MailService {
   async sendPasswordReset(opts: { to: string; name: string; resetUrl: string }): Promise<void> {
     const html = `
       <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
-        <h2 style="color:#4f46e5">Đặt lại mật khẩu CheapTop</h2>
+        <h2 style="color:#4f46e5">Đặt lại mật khẩu GameTop</h2>
         <p>Xin chào <strong>${opts.name}</strong>,</p>
         <p>Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn.</p>
         <p style="margin:24px 0">
@@ -78,15 +78,15 @@ export class MailService {
         <p style="color:#64748b;font-size:12px">Hoặc dán link vào trình duyệt: ${opts.resetUrl}</p>
       </div>
     `;
-    await this.send({ to: opts.to, subject: 'Đặt lại mật khẩu CheapTop', html });
+    await this.send({ to: opts.to, subject: 'Đặt lại mật khẩu GameTop', html });
   }
 
   async sendEmailVerification(opts: { to: string; name: string; verifyUrl: string }): Promise<void> {
     const html = `
       <div style="font-family:sans-serif;max-width:600px;margin:0 auto">
-        <h2 style="color:#4f46e5">Xác nhận email CheapTop</h2>
+        <h2 style="color:#4f46e5">Xác nhận email GameTop</h2>
         <p>Xin chào <strong>${opts.name}</strong>,</p>
-        <p>Chào mừng bạn đến với CheapTop! Nhấn nút bên dưới để xác nhận địa chỉ email của bạn.</p>
+        <p>Chào mừng bạn đến với GameTop! Nhấn nút bên dưới để xác nhận địa chỉ email của bạn.</p>
         <p style="margin:24px 0">
           <a href="${opts.verifyUrl}" style="background:#4f46e5;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:bold">
             Xác nhận email
@@ -96,7 +96,7 @@ export class MailService {
         <p style="color:#64748b;font-size:12px">Hoặc dán link vào trình duyệt: ${opts.verifyUrl}</p>
       </div>
     `;
-    await this.send({ to: opts.to, subject: 'Xác nhận email CheapTop', html });
+    await this.send({ to: opts.to, subject: 'Xác nhận email GameTop', html });
   }
 
   private async send(opts: { to: string; subject: string; html: string }): Promise<void> {

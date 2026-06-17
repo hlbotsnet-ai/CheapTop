@@ -1,12 +1,12 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: cheaptop_postgres
+    container_name: gametop_postgres
     restart: always
     ports:
       - "5432:5432"
     environment:
-      POSTGRES_DB: cheaptop
+      POSTGRES_DB: gametop
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
@@ -19,7 +19,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: cheaptop_redis
+    container_name: gametop_redis
     restart: always
     ports:
       - "6379:6379"
@@ -34,7 +34,7 @@ services:
 
   minio:
     image: minio/minio:latest
-    container_name: cheaptop_minio
+    container_name: gametop_minio
     restart: always
     ports:
       - "9000:9000"
@@ -52,8 +52,8 @@ services:
       retries: 3
 
   api:
-    image: ${API_IMAGE:-ghcr.io/your-org/cheaptop-api}:${IMAGE_TAG:-latest}
-    container_name: cheaptop_api
+    image: ${API_IMAGE:-ghcr.io/your-org/gametop-api}:${IMAGE_TAG:-latest}
+    container_name: gametop_api
     restart: always
     env_file: .env
     environment:
@@ -71,8 +71,8 @@ services:
       retries: 3
 
   web:
-    image: ${WEB_IMAGE:-ghcr.io/your-org/cheaptop-web}:${IMAGE_TAG:-latest}
-    container_name: cheaptop_web
+    image: ${WEB_IMAGE:-ghcr.io/your-org/gametop-web}:${IMAGE_TAG:-latest}
+    container_name: gametop_web
     restart: always
     env_file: .env
     environment:
@@ -88,7 +88,7 @@ services:
 
   nginx:
     image: nginx:alpine
-    container_name: cheaptop_nginx
+    container_name: gametop_nginx
     restart: always
     ports:
       - "80:80"

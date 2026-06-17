@@ -69,7 +69,7 @@ export default function ResetPasswordPage() {
             <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-linear-to-br from-brand-600 to-accent-600 shadow-xl shadow-brand-600/40 animate-glow-pulse">
               <Zap size={28} className="text-white" strokeWidth={2.5} />
             </div>
-            <span className="text-2xl font-extrabold text-gradient">CheapTop</span>
+            <span className="text-2xl font-extrabold text-gradient">GameTop</span>
           </Link>
           <h1 className="mt-4 text-xl font-bold text-white">Đặt lại mật khẩu</h1>
           <p className="mt-1 text-sm text-slate-400">Nhập mật khẩu mới cho tài khoản của bạn</p>

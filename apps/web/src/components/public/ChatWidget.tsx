@@ -33,7 +33,7 @@ interface ConvInfo {
   status: string;
 }
 
-const STORAGE_KEY = 'cheaptop_support_conv';
+const STORAGE_KEY = 'gametop_support_conv';
 const BASE = () => process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
 
 function formatTime(d: string) {
@@ -304,8 +304,8 @@ function ChatWidgetInner() {
         }
       }
     };
-    window.addEventListener('cheaptop:open-chat', handler);
-    return () => window.removeEventListener('cheaptop:open-chat', handler);
+    window.addEventListener('gametop:open-chat', handler);
+    return () => window.removeEventListener('gametop:open-chat', handler);
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.id, createConversation]);
 
@@ -487,7 +487,7 @@ function ChatWidgetInner() {
                 {agentOnline && <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-white" />}
               </div>
               <div>
-                <p className="text-sm font-semibold text-white">CheapTop Support</p>
+                <p className="text-sm font-semibold text-white">GameTop Support</p>
                 <p className="text-[11px] text-indigo-200">
                   {agentTyping ? 'Typing...' : agentOnline ? 'Agent online' : 'Usually responds in minutes'}
                 </p>

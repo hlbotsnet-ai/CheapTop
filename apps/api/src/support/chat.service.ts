@@ -24,7 +24,7 @@ export class ChatService {
 
     const greeting = dto.game_name
       ? `Hi! You're asking about **${dto.game_name}**. A support agent will assist you shortly.`
-      : 'Hi! A support agent will assist you shortly. Thank you for contacting CheapTop!';
+      : 'Hi! A support agent will assist you shortly. Thank you for contacting GameTop!';
 
     await this.prisma.supportMessage.create({
       data: {

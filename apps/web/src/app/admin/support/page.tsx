@@ -441,7 +441,7 @@ export default function SupportPage() {
     setTypingIndicator(false);
     // Refresh stats so unread badge clears immediately
     refetchStats();
-    window.dispatchEvent(new Event('cheaptop:support-read'));
+    window.dispatchEvent(new Event('gametop:support-read'));
   }, [selectedId]);
 
   // Scroll to bottom on new messages

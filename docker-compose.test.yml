@@ -1,24 +1,24 @@
 services:
   postgres_test:
     image: postgres:16-alpine
-    container_name: cheaptop_postgres_test
+    container_name: gametop_postgres_test
     ports:
       - "5434:5432"
     environment:
-      POSTGRES_DB: cheaptop_test
-      POSTGRES_USER: cheaptop_test
+      POSTGRES_DB: gametop_test
+      POSTGRES_USER: gametop_test
       POSTGRES_PASSWORD: test_secret
     tmpfs:
       - /var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cheaptop_test"]
+      test: ["CMD-SHELL", "pg_isready -U gametop_test"]
       interval: 5s
       timeout: 3s
       retries: 10
 
   redis_test:
     image: redis:7-alpine
-    container_name: cheaptop_redis_test
+    container_name: gametop_redis_test
     ports:
       - "6380:6379"
     healthcheck:

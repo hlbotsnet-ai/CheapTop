@@ -1,7 +1,7 @@
 import { Navbar } from '@/components/public/Navbar';
 import { Footer } from '@/components/public/Footer';
 
-export const metadata = { title: 'Privacy Policy | CheapTop' };
+export const metadata = { title: 'Privacy Policy | GameTop' };
 
 export default function PrivacyPage() {
   return (
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-white font-bold text-base mb-3">1. Introduction</h2>
             <p>
-              CheapTop ("we", "us", or "our") is committed to protecting your personal information. This Privacy Policy explains what data we collect, how we use it, who we share it with, and the rights you have over your information. By using our services, you consent to the practices described in this policy.
+              GameTop ("we", "us", or "our") is committed to protecting your personal information. This Privacy Policy explains what data we collect, how we use it, who we share it with, and the rights you have over your information. By using our services, you consent to the practices described in this policy.
             </p>
           </section>
 
@@ -58,7 +58,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-white font-bold text-base mb-3">4. Sharing Your Information</h2>
             <p className="mb-3">
-              CheapTop does not sell, rent, or trade your personal data. We only share information in the following circumstances:
+              GameTop does not sell, rent, or trade your personal data. We only share information in the following circumstances:
             </p>
             <ul className="list-disc list-inside space-y-2 text-slate-400 pl-2">
               <li>
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
           <section>
             <h2 className="text-white font-bold text-base mb-3">8. Children's Privacy</h2>
             <p>
-              CheapTop is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal data, please contact us immediately and we will promptly delete the information.
+              GameTop is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal data, please contact us immediately and we will promptly delete the information.
             </p>
           </section>
 
@@ -120,13 +120,13 @@ export default function PrivacyPage() {
               <li>Opt out of marketing communications at any time.</li>
               <li>Request a portable copy of your data in a machine-readable format.</li>
             </ul>
-            <p className="mt-3">To exercise any of these rights, contact us at <span className="text-brand-400">privacy@cheaptop.vn</span>. We will respond within 30 days.</p>
+            <p className="mt-3">To exercise any of these rights, contact us at <span className="text-brand-400">privacy@gametop.vn</span>. We will respond within 30 days.</p>
           </section>
 
           <section>
             <h2 className="text-white font-bold text-base mb-3">10. Changes to This Policy</h2>
             <p>
-              We may update this Privacy Policy from time to time. We will notify you of significant changes via email or a notice on our website. Your continued use of CheapTop after changes are posted constitutes your acceptance of the revised policy.
+              We may update this Privacy Policy from time to time. We will notify you of significant changes via email or a notice on our website. Your continued use of GameTop after changes are posted constitutes your acceptance of the revised policy.
             </p>
           </section>
 
@@ -134,7 +134,7 @@ export default function PrivacyPage() {
             <h2 className="text-white font-bold text-base mb-3">11. Contact</h2>
             <p>
               For privacy-related inquiries, contact our Data Protection team at{' '}
-              <span className="text-brand-400">privacy@cheaptop.vn</span> or write to us at our registered office in Ho Chi Minh City, Vietnam.
+              <span className="text-brand-400">privacy@gametop.vn</span> or write to us at our registered office in Ho Chi Minh City, Vietnam.
             </p>
           </section>
         </div>

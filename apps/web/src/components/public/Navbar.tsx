@@ -37,7 +37,7 @@ export function Navbar() {
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-brand-600 to-accent-600 animate-glow-pulse shadow-lg">
               <Zap size={16} className="text-white" strokeWidth={2.5} />
             </div>
-            <span className="text-gradient font-extrabold tracking-tight">CheapTop</span>
+            <span className="text-gradient font-extrabold tracking-tight">GameTop</span>
           </Link>
 
           {/* Desktop nav */}

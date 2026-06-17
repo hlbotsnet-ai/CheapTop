@@ -26,7 +26,7 @@ export class ChatAiService {
       const response = await client.messages.create({
         model: 'claude-haiku-4-5-20251001',
         max_tokens: 300,
-        system: `Bạn là trợ lý hỗ trợ cho nền tảng nạp game CheapTop. Dựa trên lịch sử chat, hãy gợi ý một câu trả lời ngắn gọn, chuyên nghiệp, thân thiện cho agent. Chỉ trả về nội dung câu trả lời gợi ý, không giải thích thêm. Dùng ngôn ngữ phù hợp với khách hàng (tiếng Việt hoặc tiếng Anh tùy theo ngôn ngữ họ dùng).`,
+        system: `Bạn là trợ lý hỗ trợ cho nền tảng nạp game GameTop. Dựa trên lịch sử chat, hãy gợi ý một câu trả lời ngắn gọn, chuyên nghiệp, thân thiện cho agent. Chỉ trả về nội dung câu trả lời gợi ý, không giải thích thêm. Dùng ngôn ngữ phù hợp với khách hàng (tiếng Việt hoặc tiếng Anh tùy theo ngôn ngữ họ dùng).`,
         messages: [
           {
             role: 'user',

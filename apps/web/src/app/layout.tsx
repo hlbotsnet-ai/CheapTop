@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CheapTop — Cheap Game Top-Up",
+  title: "GameTop — Cheap Game Top-Up",
   description: "Vietnam's fastest, most trusted online game top-up platform. Best prices guaranteed.",
 };
 

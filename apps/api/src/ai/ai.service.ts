@@ -62,7 +62,7 @@ Return the article in Markdown format.`;
   async chat(dto: ChatDto) {
     const history = dto.history ?? [];
 
-    const systemPrompt = `You are a helpful customer support assistant for CheapTop, a game top-up platform.
+    const systemPrompt = `You are a helpful customer support assistant for GameTop, a game top-up platform.
 You help users with questions about game top-ups, orders, payments, and account issues.
 Always be friendly, concise, and helpful. If you cannot answer a question, suggest contacting human support.`;
 

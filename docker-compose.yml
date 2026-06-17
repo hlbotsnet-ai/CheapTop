@@ -1,25 +1,25 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: cheaptop_postgres
+    container_name: gametop_postgres
     restart: unless-stopped
     ports:
       - "5433:5432"
     environment:
-      POSTGRES_DB: cheaptop
-      POSTGRES_USER: ${DB_USER:-cheaptop}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-cheaptop_secret}
+      POSTGRES_DB: gametop
+      POSTGRES_USER: ${DB_USER:-gametop}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-gametop_secret}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-cheaptop}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-gametop}"]
       interval: 10s
       timeout: 5s
       retries: 5
 
   redis:
     image: redis:7-alpine
-    container_name: cheaptop_redis
+    container_name: gametop_redis
     restart: unless-stopped
     ports:
       - "6379:6379"
@@ -34,7 +34,7 @@ services:
 
   minio:
     image: minio/minio:latest
-    container_name: cheaptop_minio
+    container_name: gametop_minio
     restart: unless-stopped
     ports:
       - "9000:9000"

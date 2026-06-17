@@ -50,7 +50,7 @@ export function Footer() {
               <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-linear-to-br from-brand-600 to-accent-600">
                 <Zap size={14} className="text-white" strokeWidth={2.5} />
               </div>
-              <span className="text-gradient font-extrabold">CheapTop</span>
+              <span className="text-gradient font-extrabold">GameTop</span>
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-5">
               Affordable, trusted game top-ups. Instant 24/7 transactions for 100+ popular games.
@@ -96,7 +96,7 @@ export function Footer() {
         {/* Bottom */}
         <div className="border-t border-white/5 mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3">
           <p className="text-xs text-slate-500">
-            © {new Date().getFullYear()} CheapTop. All rights reserved.
+            © {new Date().getFullYear()} GameTop. All rights reserved.
           </p>
           <p className="text-xs text-slate-500">
             Hotline:{' '}

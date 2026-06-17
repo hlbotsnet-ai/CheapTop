@@ -2,7 +2,7 @@
 set -e
 
 PREV_TAG=${1:?Usage: ./rollback.sh <previous_image_tag>}
-APP_DIR=/opt/cheaptop
+APP_DIR=/opt/gametop
 
 echo "=== Rolling back to: $PREV_TAG ==="
 cd $APP_DIR

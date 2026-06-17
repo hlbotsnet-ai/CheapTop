@@ -8,7 +8,7 @@ import type { Game } from '@/types';
 
 function GameCard({ game }: { game: Game }) {
   const openChat = () => {
-    window.dispatchEvent(new CustomEvent('cheaptop:open-chat', { detail: { gameName: game.name } }));
+    window.dispatchEvent(new CustomEvent('gametop:open-chat', { detail: { gameName: game.name } }));
   };
 
   return (
