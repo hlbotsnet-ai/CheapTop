@@ -12,6 +12,6 @@ npm run dev
 cd D:\CheapTop\apps\web
 npm run build
 npm run start
-
+npm run start:dev
 ## URL truy cập
 http://localhost:3000
